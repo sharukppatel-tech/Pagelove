@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Zara ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#000;
+  color:#fff;
+  font-family:Inter,sans-serif;
+  overflow:hidden;
+}
+
+/* ================= NETFLIX INTRO ================= */
+.intro{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:50;
+  animation:fadeOut 1.5s ease forwards;
+  animation-delay:4.8s;
+}
+.logo{
+  font-size:4.2rem;
+  font-weight:700;
+  color:#e50914;
+  letter-spacing:4px;
+  animation:logoZoom 4.5s ease forwards;
+}
+@keyframes logoZoom{
+  0%{opacity:0;transform:scale(1.8)}
+  40%{opacity:1}
+  100%{transform:scale(1)}
+}
+@keyframes fadeOut{
+  to{opacity:0;pointer-events:none}
+}
+
+/* ================= MAIN ================= */
+.main{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b0b12;
+}
+
+/* card */
+.card{
+  width:90%;
+  max-width:540px;
+  padding:3.6rem 2.4rem;
+  border-radius:22px;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.15);
+  text-align:center;
+  animation:enter 1.3s ease;
+}
+@keyframes enter{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1}
+}
+
+/* slideshow */
+.slider{
+  position:relative;
+  height:230px;
+  overflow:hidden;
+  border-radius:16px;
+  margin-bottom:26px;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:1.2s ease;
+}
+.slide.active{opacity:1}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* dots */
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:12px 0 20px;
+}
+.dot{
+  width:8px;
+  height:8px;
+  background:#777;
+  border-radius:50%;
+}
+.dot.active{background:#ff2f92}
+
+/* text */
+h1{
+  font-family:"Playfair Display",serif;
+  font-size:2.3rem;
+  margin-bottom:14px;
+}
+.name{
+  background:linear-gradient(135deg,#ff77c8,#ff2f92);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+p{
+  opacity:.85;
+  margin-bottom:30px;
+  font-size:1.05rem;
+}
+
+/* buttons */
+.row{display:flex;gap:18px}
+button{
+  flex:1;
+  padding:15px;
+  border-radius:14px;
+  cursor:pointer;
+  font-size:1rem;
+}
+.yes{
+  background:linear-gradient(135deg,#ff2f92,#ff77c8);
+  border:none;
+  color:white;
+}
+.no{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.3);
+  color:#eee;
+}
+
+/* yes overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:"Playfair Display",serif;
+  font-size:3rem;
+  opacity:0;
+  pointer-events:none;
+  transition:1.2s;
+  z-index:40;
+}
+.overlay.show{opacity:1}
+
+/* hearts */
+.heart{
+  position:fixed;
+  font-size:18px;
+  animation:rise linear forwards;
+}
+@keyframes rise{
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+/* ================= LOVE LETTER ================= */
+.letter{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:1.4s ease;
+  z-index:60;
+}
+.letter.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.letter-card{
+  max-width:540px;
+  padding:3rem 2.6rem;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(22px);
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.18);
+  font-family:"Playfair Display",serif;
+  line-height:1.8;
+  animation:fadeUp 1.6s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+.letter h2{
+  font-size:2.1rem;
+  margin-bottom:1rem;
+}
+.letter p{
+  font-size:1.05rem;
+  opacity:.9;
+  margin-bottom:1.3rem;
+}
+.sign{
+  margin-top:1.8rem;
+  font-size:1.15rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Netflix intro -->
+<div class="intro">
+  <div class="logo">ZARA</div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="main">
+  <div class="card">
+
+    <!-- Slideshow -->
+    <div class="slider">
+      <div class="slide active"><img src="img1.jpg"></div>
+      <div class="slide"><img src="img2.jpg"></div>
+      <div class="slide"><img src="img3.jpg"></div>
+    </div>
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <h1><span class="name">Zara</span>, will you be my Valentine?</h1>
+    <p>Some stories begin at school… and stay with you forever.</p>
+
+    <div class="row">
+      <button class="yes" onclick="yes()">Yes</button>
+      <button class="no" id="noBtn" onclick="noClick()">No</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  She said yes ❤️
+</div>
+
+<!-- Love Letter -->
+<div class="letter" id="letter">
+  <div class="letter-card">
+    <h2>Dear Zara,</h2>
+
+    <p>
+      I still think about how this all began — back in school,
+      when everything felt simpler, and yet you somehow stood out
+      more than anything else.
+    </p>
+
+    <p>
+      And then there was that moment… when we kissed.
+      Time slowed down, the noise disappeared,
+      and for the first time my heart felt completely sure.
+      It wasn’t just a kiss — it was a feeling I’ve carried ever since.
+    </p>
+
+    <p>
+      Being with you feels gentle and safe,
+      like something my heart recognizes without needing words.
+      You make ordinary moments feel warm and meaningful.
+    </p>
+
+    <p>
+      This isn’t just a question or a day —
+      it’s me choosing you, and hoping we keep choosing each other.
+    </p>
+
+    <p class="sign">
+      Always yours,<br>
+      <strong>Sharuk ❤️</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+/* autoplay music after intro */
+setTimeout(()=>document.getElementById("music").play(),4800);
+
+/* slideshow */
+const slides=document.querySelectorAll(".slide");
+const dots=document.querySelectorAll(".dot");
+let index=0;
+setInterval(()=>{
+  slides[index].classList.remove("active");
+  dots[index].classList.remove("active");
+  index=(index+1)%slides.length;
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+},3200);
+
+/* no button hover escape */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+  noBtn.style.transform=
+    `translate(${Math.random()*100-50}px,${Math.random()*60-30}px)`;
+});
+
+/* no button looping text */
+const noTexts=[
+  "Are you sure?",
+  "Really?",
+  "Think once again…",
+  "Please? 🥺",
+  "Last chance… 💔"
+];
+let noIndex=0;
+function noClick(){
+  noIndex=(noIndex+1)%noTexts.length;
+  noBtn.innerText=noTexts[noIndex];
+}
+
+/* yes flow */
+function yes(){
+  document.getElementById("overlay").classList.add("show");
+
+  for(let i=0;i<80;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="-20px";
+    h.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+
+  setTimeout(()=>{
+    document.getElementById("overlay").classList.remove("show");
+    document.getElementById("letter").classList.add("show");
+  },4200);
+}
+</script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Zara ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#000;
+  color:#fff;
+  font-family:Inter,sans-serif;
+  overflow:hidden;
+}
+
+/* ================= NETFLIX INTRO ================= */
+.intro{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:50;
+  animation:fadeOut 1.5s ease forwards;
+  animation-delay:4.8s;
+}
+.logo{
+  font-size:4.2rem;
+  font-weight:700;
+  color:#e50914;
+  letter-spacing:4px;
+  animation:logoZoom 4.5s ease forwards;
+}
+@keyframes logoZoom{
+  0%{opacity:0;transform:scale(1.8)}
+  40%{opacity:1}
+  100%{transform:scale(1)}
+}
+@keyframes fadeOut{
+  to{opacity:0;pointer-events:none}
+}
+
+/* ================= MAIN ================= */
+.main{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#0b0b12;
+}
+
+/* card */
+.card{
+  width:90%;
+  max-width:540px;
+  padding:3.6rem 2.4rem;
+  border-radius:22px;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,.15);
+  text-align:center;
+  animation:enter 1.3s ease;
+}
+@keyframes enter{
+  from{opacity:0;transform:translateY(40px)}
+  to{opacity:1}
+}
+
+/* slideshow */
+.slider{
+  position:relative;
+  height:230px;
+  overflow:hidden;
+  border-radius:16px;
+  margin-bottom:26px;
+}
+.slide{
+  position:absolute;
+  inset:0;
+  opacity:0;
+  transition:1.2s ease;
+}
+.slide.active{opacity:1}
+.slide img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* dots */
+.dots{
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  margin:12px 0 20px;
+}
+.dot{
+  width:8px;
+  height:8px;
+  background:#777;
+  border-radius:50%;
+}
+.dot.active{background:#ff2f92}
+
+/* text */
+h1{
+  font-family:"Playfair Display",serif;
+  font-size:2.3rem;
+  margin-bottom:14px;
+}
+.name{
+  background:linear-gradient(135deg,#ff77c8,#ff2f92);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+p{
+  opacity:.85;
+  margin-bottom:30px;
+  font-size:1.05rem;
+}
+
+/* buttons */
+.row{display:flex;gap:18px}
+button{
+  flex:1;
+  padding:15px;
+  border-radius:14px;
+  cursor:pointer;
+  font-size:1rem;
+}
+.yes{
+  background:linear-gradient(135deg,#ff2f92,#ff77c8);
+  border:none;
+  color:white;
+}
+.no{
+  background:transparent;
+  border:1px solid rgba(255,255,255,.3);
+  color:#eee;
+}
+
+/* yes overlay */
+.overlay{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-family:"Playfair Display",serif;
+  font-size:3rem;
+  opacity:0;
+  pointer-events:none;
+  transition:1.2s;
+  z-index:40;
+}
+.overlay.show{opacity:1}
+
+/* hearts */
+.heart{
+  position:fixed;
+  font-size:18px;
+  animation:rise linear forwards;
+}
+@keyframes rise{
+  to{transform:translateY(-110vh);opacity:0}
+}
+
+/* ================= LOVE LETTER ================= */
+.letter{
+  position:fixed;
+  inset:0;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:1.4s ease;
+  z-index:60;
+}
+.letter.show{
+  opacity:1;
+  pointer-events:auto;
+}
+.letter-card{
+  max-width:540px;
+  padding:3rem 2.6rem;
+  background:rgba(255,255,255,.06);
+  backdrop-filter:blur(22px);
+  border-radius:24px;
+  border:1px solid rgba(255,255,255,.18);
+  font-family:"Playfair Display",serif;
+  line-height:1.8;
+  animation:fadeUp 1.6s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1}
+}
+.letter h2{
+  font-size:2.1rem;
+  margin-bottom:1rem;
+}
+.letter p{
+  font-size:1.05rem;
+  opacity:.9;
+  margin-bottom:1.3rem;
+}
+.sign{
+  margin-top:1.8rem;
+  font-size:1.15rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Netflix intro -->
+<div class="intro">
+  <div class="logo">ZARA</div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="main">
+  <div class="card">
+
+    <!-- Slideshow -->
+    <div class="slider">
+      <div class="slide active"><img src="img1.jpg"></div>
+      <div class="slide"><img src="img2.jpg"></div>
+      <div class="slide"><img src="img3.jpg"></div>
+    </div>
+    <div class="dots">
+      <div class="dot active"></div>
+      <div class="dot"></div>
+      <div class="dot"></div>
+    </div>
+
+    <h1><span class="name">Zara</span>, will you be my Valentine?</h1>
+    <p>Some stories begin at school… and stay with you forever.</p>
+
+    <div class="row">
+      <button class="yes" onclick="yes()">Yes</button>
+      <button class="no" id="noBtn" onclick="noClick()">No</button>
+    </div>
+
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  She said yes ❤️
+</div>
+
+<!-- Love Letter -->
+<div class="letter" id="letter">
+  <div class="letter-card">
+    <h2>Dear Zara,</h2>
+
+    <p>
+      I still think about how this all began — back in school,
+      when everything felt simpler, and yet you somehow stood out
+      more than anything else.
+    </p>
+
+    <p>
+      And then there was that moment… when we kissed.
+      Time slowed down, the noise disappeared,
+      and for the first time my heart felt completely sure.
+      It wasn’t just a kiss — it was a feeling I’ve carried ever since.
+    </p>
+
+    <p>
+      Being with you feels gentle and safe,
+      like something my heart recognizes without needing words.
+      You make ordinary moments feel warm and meaningful.
+    </p>
+
+    <p>
+      This isn’t just a question or a day —
+      it’s me choosing you, and hoping we keep choosing each other.
+    </p>
+
+    <p class="sign">
+      Always yours,<br>
+      <strong>Sharuk ❤️</strong>
+    </p>
+  </div>
+</div>
+
+<script>
+/* autoplay music after intro */
+setTimeout(()=>document.getElementById("music").play(),4800);
+
+/* slideshow */
+const slides=document.querySelectorAll(".slide");
+const dots=document.querySelectorAll(".dot");
+let index=0;
+setInterval(()=>{
+  slides[index].classList.remove("active");
+  dots[index].classList.remove("active");
+  index=(index+1)%slides.length;
+  slides[index].classList.add("active");
+  dots[index].classList.add("active");
+},3200);
+
+/* no button hover escape */
+const noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseenter",()=>{
+  noBtn.style.transform=
+    `translate(${Math.random()*100-50}px,${Math.random()*60-30}px)`;
+});
+
+/* no button looping text */
+const noTexts=[
+  "Are you sure?",
+  "Really?",
+  "Think once again…",
+  "Please? 🥺",
+  "Last chance… 💔"
+];
+let noIndex=0;
+function noClick(){
+  noIndex=(noIndex+1)%noTexts.length;
+  noBtn.innerText=noTexts[noIndex];
+}
+
+/* yes flow */
+function yes(){
+  document.getElementById("overlay").classList.add("show");
+
+  for(let i=0;i<80;i++){
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤️";
+    h.style.left=Math.random()*100+"vw";
+    h.style.bottom="-20px";
+    h.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+
+  setTimeout(()=>{
+    document.getElementById("overlay").classList.remove("show");
+    document.getElementById("letter").classList.add("show");
+  },4200);
+}
+</script>
+
+</body>
+</html>
